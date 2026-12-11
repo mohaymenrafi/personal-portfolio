@@ -15,7 +15,7 @@ export default function PostCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex flex-col border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-colors bg-card"
+      className="glass group flex flex-col overflow-hidden transition-transform duration-500 hover:-translate-y-1"
     >
       {post.coverImage && (
         <div className="relative aspect-video w-full overflow-hidden">
@@ -35,7 +35,7 @@ export default function PostCard({ post }: { post: Post }) {
           ))}
         </div>
 
-        <h2 className="text-lg font-semibold leading-snug group-hover:text-primary transition-colors line-clamp-2">
+        <h2 className="font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-foam transition-colors group-hover:text-biolume line-clamp-2">
           {post.title}
         </h2>
 

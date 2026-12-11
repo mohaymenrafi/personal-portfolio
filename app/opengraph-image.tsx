@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Abdullah Al Mohaymen Rafi — Frontend Engineer';
+export const alt = 'Abdullah Al Mohaymen Rafi — Full-Stack Engineer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -10,7 +10,7 @@ export default function OgImage() {
     (
       <div
         style={{
-          background: '#0a192f',
+          background: 'linear-gradient(180deg, #0f6a82 0%, #0a2230 55%, #03101a 100%)',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -19,12 +19,12 @@ export default function OgImage() {
           padding: '80px',
         }}
       >
-        <div style={{ color: '#64ffda', fontSize: 22, fontFamily: 'monospace', marginBottom: 24 }}>
-          portfolio.
+        <div style={{ color: '#7ef0e8', fontSize: 26, marginBottom: 24 }}>
+          rafi.
         </div>
         <div
           style={{
-            color: '#ccd6f6',
+            color: '#eef9fb',
             fontSize: 64,
             fontWeight: 700,
             lineHeight: 1.1,
@@ -33,8 +33,8 @@ export default function OgImage() {
         >
           Abdullah Al Mohaymen Rafi
         </div>
-        <div style={{ color: '#8892b0', fontSize: 28 }}>
-          Frontend Engineer — React · Next.js · TypeScript
+        <div style={{ color: '#c3dde3', fontSize: 30 }}>
+          Full-Stack Engineer — React · Next.js · Node.js · MongoDB
         </div>
       </div>
     ),

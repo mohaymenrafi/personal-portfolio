@@ -1,82 +1,76 @@
-# Portfolio — Frontend
+# Abdullah Al Mohaymen Rafi: Portfolio
 
-Personal portfolio and blog for Abdullah Al Mohaymen Rafi. Built with Next.js, Tailwind CSS, and shadcn/ui.
+The personal site of Abdullah Al Mohaymen Rafi, a full-stack engineer with 5+ years in production and a Top Rated badge on Upwork.
 
-## Tech Stack
+**Live:** [mhabdullah.vercel.app](https://mhabdullah.vercel.app)
 
-- **Framework:** Next.js (App Router)
-- **Styling:** Tailwind CSS v4 + shadcn/ui
-- **Auth:** better-auth client (session-based)
-- **Rich text:** TipTap
-- **Media:** Cloudinary
-- **Fonts:** Geist + SF Mono
+## The design: a dive
+
+The site is a dive into the ocean. A WebGL water column sits behind every page. At the top you are in lit water, with light rays and caustics that move. As you scroll, the water gets darker, zone by zone, and a depth gauge on the right reads your depth: Sunlight, Twilight, Midnight, then the Abyss, where the contact form is.
+
+- **One clock.** One `requestAnimationFrame` loop reads the scroll position, eases the depth, and drives both the shader and the gauge (`components/ocean/depth-clock.ts`).
+- **Cheap water.** The shader renders at half resolution, pauses when the tab is hidden, and falls back to a CSS gradient when WebGL is not available.
+- **Reduced motion.** With `prefers-reduced-motion`, the water is a still frame that only changes with depth, and the entrance animations do not run.
+- **Dark only.** One deep-water palette, contrast checked against WCAG AA.
+
+## Featured work
+
+| Project | What it is | Links |
+| --- | --- | --- |
+| **Project Camp** | A team project tracker I built end to end: an Express 5, MongoDB and Redis/BullMQ API with 199 tests and Docker CI, plus a Next.js client typed from the API's OpenAPI spec. | [Demo](https://camp.mhrafi.dev/login) · [API docs](https://basecamp-api.mhrafi.dev/api/v1/docs) · [Frontend code](https://github.com/mohaymenrafi/basecamp-ui) · [API code](https://github.com/mohaymenrafi/basecamp-api) |
+| **Airwork AI** | B2B SaaS talent marketplace with two portals, Stripe billing and an OpenAPI-generated SDK. | [Site](https://airwork.ai) |
+| **Expatal** | Two-sided AI recruitment platform with resume parsing and an ATS. | Client work |
+| **Offsight** | Construction management SaaS, migrated from Angular.js to React with 65% faster loads. | Client work |
+
+Project content lives in `data/projects.ts`; work history in `data/experience.ts`.
+
+## Tech stack
+
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS v4, shadcn/ui primitives
+- **Motion:** WebGL (raw, no library) for the water, GSAP for entrances
+- **Type:** Sora (display), Geist (text), SF Mono (depth readings)
+- **Contact form:** React Hook Form, Zod, EmailJS
+- **Hosting:** Vercel
 
 ## Pages
 
-| Route | Description |
-|---|---|
-| `/` | Portfolio homepage (Hero, About, Experience, Projects, Contact) |
-| `/blog` | Blog listing with search and pagination |
-| `/blog/[slug]` | Blog post with prev/next navigation |
-| `/admin/posts` | Admin — post management (protected) |
-| `/admin/posts/new` | Admin — create post |
-| `/admin/posts/[id]/edit` | Admin — edit post |
-| `/login` | Admin login |
+| Route | What it shows |
+| --- | --- |
+| `/` | Hero, about, experience, selected work, contact |
+| `/projects/[slug]` | A case study for one project |
 
-## Getting Started
+## Run it locally
 
-### Prerequisites
-
-- Node.js 20+
-- pnpm
-- Backend running (see [portfolio-backend](https://github.com/mohaymenrafi/portfolio-backend))
-
-### Setup
+You need Node.js 20 or later and Yarn 1.
 
 ```bash
-pnpm install
+yarn install
 ```
 
-Create `.env.local`:
+Create `.env.local` for the contact form:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:4000
-
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
-NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=your_upload_preset
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
 Start the dev server:
 
 ```bash
-pnpm dev
+yarn dev
 ```
 
-App available at `http://localhost:3000`
+Open `http://localhost:3000`.
 
-## Admin Access
+| Script | What it does |
+| --- | --- |
+| `yarn dev` | Dev server |
+| `yarn build` | Production build |
+| `yarn start` | Serve the production build |
+| `yarn lint` | ESLint |
 
-Navigate to `/login` and sign in with your credentials. Admin routes are protected by session-based auth — unauthenticated requests are redirected to `/login`.
+## Deploy
 
-## Server Wake Handling
-
-The backend is hosted on Render's free tier which spins down after inactivity. The frontend handles this gracefully:
-
-- **Homepage** fires a silent background ping to `/api/health` on load to pre-warm the server
-- **Blog pages** fetch client-side and auto-retry every 5 seconds, showing an animated "Server is waking up…" message until the server responds
-
-## Deployment
-
-Deployed on [Vercel](https://vercel.com).
-
-Set the following environment variables in Vercel project settings:
-
-| Variable | Value |
-|---|---|
-| `NEXT_PUBLIC_API_URL` | Backend URL (e.g. `https://your-app.onrender.com`) |
-| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
-| `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` | Cloudinary unsigned upload preset |
-| `CLOUDINARY_API_KEY` | Cloudinary API key |
-| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
+The site deploys on [Vercel](https://vercel.com). Set the same `NEXT_PUBLIC_EMAILJS_*` variables in the Vercel project settings.

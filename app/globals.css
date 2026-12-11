@@ -8,7 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-calibre);
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-sora);
   --font-mono: var(--font-sf-mono);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -31,98 +32,186 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 
-  /* Portfolio semantic tokens — resolve per theme */
-  --color-navy: var(--portfolio-navy);
-  --color-light-navy: var(--portfolio-light-navy);
-  --color-lightest-navy: var(--portfolio-lightest-navy);
-  --color-slate: var(--portfolio-slate);
-  --color-light-slate: var(--portfolio-light-slate);
-  --color-lightest-slate: var(--portfolio-lightest-slate);
-  --color-white-ish: var(--portfolio-white-ish);
-  /* teal is defined directly in :root/.dark — not here — so it cascades correctly */
+  /* Ocean world */
+  --color-foam: var(--ocean-foam);
+  --color-tide: var(--ocean-tide);
+  --color-drift: var(--ocean-drift);
+  --color-biolume: var(--ocean-biolume);
+  --color-abyss: var(--ocean-abyss);
+  --color-trench: var(--ocean-trench);
+
+  /* Legacy names, kept so admin and blog internals still resolve */
+  --color-navy: var(--ocean-abyss);
+  --color-light-navy: var(--ocean-trench);
+  --color-lightest-navy: var(--border);
+  --color-slate: var(--ocean-tide);
+  --color-light-slate: var(--ocean-tide);
+  --color-lightest-slate: var(--ocean-foam);
+  --color-white-ish: var(--ocean-foam);
+  --color-teal: var(--ocean-biolume);
 }
 
-/* ── Light theme (default / :root) ───────────────────── */
+/* Dark only: one deep-water palette. */
 :root {
-  --portfolio-navy: #f0f4ff;
-  --portfolio-light-navy: #e8edf7;
-  --portfolio-lightest-navy: #d8e0f0;
-  --portfolio-slate: #4a5568;
-  --portfolio-light-slate: #2d3748;
-  --portfolio-lightest-slate: #1a202c;
-  --portfolio-white-ish: #0d1117;
-  --color-teal: #0a7a5e;
+  --ocean-foam: #eef9fb; /* headings, primary text */
+  --ocean-tide: #c3dde3; /* body text */
+  --ocean-drift: #a2c3cb; /* quiet text, labels */
+  --ocean-biolume: #7ef0e8; /* the one accent */
+  --ocean-abyss: #03101a; /* deepest ground */
+  --ocean-trench: #0a2230; /* solid panels */
+  --ocean-surface: #0f6a82; /* surface water */
 
-  --background: #f5f7ff;
-  --foreground: #1a202c;
-  --card: #ffffff;
-  --card-foreground: #1a202c;
-  --popover: #ffffff;
-  --popover-foreground: #1a202c;
-  --primary: #0a7a5e;
-  --primary-foreground: #ffffff;
-  --secondary: #e8edf7;
-  --secondary-foreground: #1a202c;
-  --muted: #e8edf7;
-  --muted-foreground: #4a5568;
-  --accent: #e8edf7;
-  --accent-foreground: #0a7a5e;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #d0d9f0;
-  --input: #d0d9f0;
-  --ring: #0a7a5e;
-  --radius: 0.375rem;
-}
+  --background: var(--ocean-abyss);
+  --foreground: var(--ocean-foam);
+  --card: #0a2230;
+  --card-foreground: var(--ocean-foam);
+  --popover: #0b2533;
+  --popover-foreground: var(--ocean-foam);
+  --primary: var(--ocean-biolume);
+  --primary-foreground: #03161c;
+  --secondary: #123444;
+  --secondary-foreground: var(--ocean-foam);
+  --muted: #123444;
+  --muted-foreground: var(--ocean-drift);
+  --accent: #123444;
+  --accent-foreground: var(--ocean-biolume);
+  --destructive: #ff8a7a;
+  --border: rgb(180 230 240 / 0.14);
+  --input: rgb(180 230 240 / 0.2);
+  --ring: var(--ocean-biolume);
+  --radius: 0.75rem;
 
-/* ── Dark theme ───────────────────────────────────────── */
-.dark {
-  --portfolio-navy: #0a192f;
-  --portfolio-light-navy: #112240;
-  --portfolio-lightest-navy: #233554;
-  --portfolio-slate: #8892b0;
-  --portfolio-light-slate: #a8b2d1;
-  --portfolio-lightest-slate: #ccd6f6;
-  --portfolio-white-ish: #e6f1ff;
-  --color-teal: #64ffda;
-
-  --background: #0a192f;
-  --foreground: #ccd6f6;
-  --card: #112240;
-  --card-foreground: #ccd6f6;
-  --popover: #112240;
-  --popover-foreground: #ccd6f6;
-  --primary: #64ffda;
-  --primary-foreground: #0a192f;
-  --secondary: #233554;
-  --secondary-foreground: #ccd6f6;
-  --muted: #233554;
-  --muted-foreground: #8892b0;
-  --accent: #233554;
-  --accent-foreground: #64ffda;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: #233554;
-  --input: #233554;
-  --ring: #64ffda;
-  --radius: 0.375rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
   html {
     scroll-behavior: smooth;
+    background: linear-gradient(
+      180deg,
+      var(--ocean-surface) 0%,
+      #083a52 30%,
+      #04192a 65%,
+      var(--ocean-abyss) 100%
+    );
+    background-attachment: fixed;
+  }
+  body {
+    @apply text-foreground;
+    background: transparent;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::selection {
+    background: rgb(126 240 232 / 0.32);
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ocean-biolume);
+    outline-offset: 3px;
+  }
+  a {
+    text-underline-offset: 0.22em;
+  }
+  html {
+    scrollbar-color: rgb(180 230 240 / 0.28) transparent;
+    scrollbar-width: thin;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(180 230 240 / 0.24);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  input,
+  textarea {
+    caret-color: var(--ocean-biolume);
   }
 }
 
-@layer utilities {
-  .text-sideways {
-    text-orientation: sideways-right;
-    writing-mode: vertical-rl;
+@layer components {
+  /* Pressure glass: a panel you read through the water. */
+  .glass {
+    background: linear-gradient(
+      180deg,
+      rgb(220 250 255 / 0.085),
+      rgb(220 250 255 / 0.035)
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 24px 60px -24px rgb(0 8 14 / 0.7);
+    border-radius: 1rem;
+  }
+  /* The floating nav needs to stay readable over any section. */
+  .glass-nav {
+    background: rgb(5 26 38 / 0.62);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      inset 0 0 0 1px rgb(220 250 255 / 0.08),
+      0 18px 40px -20px rgb(0 8 14 / 0.8);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.005em;
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      background-color 0.3s ease,
+      box-shadow 0.5s var(--ease-out-expo);
+  }
+  .pill:active {
+    transform: scale(0.97);
+  }
+  .pill-primary {
+    background: var(--ocean-foam);
+    color: #03222c;
+    box-shadow: 0 10px 30px -12px rgb(126 240 232 / 0.55);
+  }
+  .pill-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -12px rgb(126 240 232 / 0.7);
+  }
+  .pill-glass {
+    background: rgb(220 250 255 / 0.1);
+    color: var(--ocean-foam);
+    box-shadow: inset 0 0 0 1px rgb(220 250 255 / 0.22);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .pill-glass:hover {
+    background: rgb(220 250 255 / 0.16);
+    transform: translateY(-2px);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

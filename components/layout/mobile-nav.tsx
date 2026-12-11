@@ -1,10 +1,9 @@
 "use client";
 
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { Menu } from "lucide-react";
 import { useState } from "react";
+import { Menu } from "lucide-react";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { RESUME_URL } from "@/lib/site";
 
 interface NavLink {
   label: string;
@@ -18,37 +17,32 @@ export default function MobileNav({ navLinks }: { navLinks: NavLink[] }) {
     <div className="md:hidden">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
-          className={cn(
-            buttonVariants({ variant: "ghost", size: "icon" }),
-            "text-teal hover:bg-teal/10"
-          )}
+          aria-label="Open menu"
+          className="pill pill-glass !min-h-10 !px-3 !py-2"
         >
-          <Menu className="h-5 w-5" />
+          <Menu className="size-5" />
         </SheetTrigger>
         <SheetContent
           side="right"
-          className="w-72 bg-light-navy border-lightest-navy flex flex-col items-center justify-center"
+          className="w-[78vw] max-w-xs border-l border-foam/10 bg-[#061c28]/95 backdrop-blur-xl"
         >
-          <nav className="flex flex-col items-center gap-8">
-            {navLinks.map(({ label, href }, i) => (
+          <SheetTitle className="sr-only">Menu</SheetTitle>
+          <nav aria-label="Mobile" className="flex h-full flex-col justify-center gap-2 px-8">
+            {navLinks.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
                 onClick={() => setOpen(false)}
-                className="font-mono text-sm text-lightest-slate hover:text-teal transition-colors flex flex-col items-center gap-1"
+                className="font-display py-2 text-2xl font-medium tracking-[-0.02em] text-foam transition-colors hover:text-biolume"
               >
-                <span className="text-teal text-xs">0{i + 1}.</span>
                 {label}
               </a>
             ))}
             <a
-              href="/Resume_Abdullah_Al_Mohaymen_Rafi.pdf"
+              href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
-                "mt-4 font-mono text-xs border-teal text-teal bg-transparent hover:bg-teal/10"
-              )}
+              className="pill pill-primary mt-6 self-start"
             >
               Resume
             </a>

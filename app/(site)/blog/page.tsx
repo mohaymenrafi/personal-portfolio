@@ -28,11 +28,10 @@ export default async function BlogPage({ searchParams }: Props) {
   const page = Math.max(1, parseInt(pageParam ?? '1', 10));
 
   return (
-    <section className="py-24 max-w-5xl mx-auto">
+    <section className="mx-auto max-w-5xl pb-24 pt-32">
       <div className="mb-12">
-        <p className="font-mono text-primary text-sm mb-2">04. Blog</p>
-        <h1 className="text-4xl font-semibold text-foreground">Writing</h1>
-        <p className="mt-3 text-muted-foreground max-w-lg">
+        <h1 className="font-display text-5xl font-semibold tracking-[-0.035em] text-foam md:text-6xl">Writing</h1>
+        <p className="mt-4 max-w-lg text-lg text-tide">
           Thoughts on frontend engineering, React, TypeScript, and building products.
         </p>
       </div>

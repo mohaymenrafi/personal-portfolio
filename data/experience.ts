@@ -11,7 +11,7 @@ export const experiences: Experience[] = [
   {
     company: "Airwork AI",
     title: "Lead Frontend Engineer",
-    location: "Bangladesh (Remote)",
+    location: "USA (Remote)",
     period: "Feb 2025 – Present",
     bullets: [
       "Architected and led frontend development of a full-scale B2B SaaS platform from scratch with dual portals (organizations and talent) using Next.js, React, and TypeScript.",
