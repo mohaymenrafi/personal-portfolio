@@ -3,166 +3,84 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { surfaceIn } from "@/components/ocean/reveal";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-const skills = [
-  "TypeScript",
-  "React.js",
-  "Next.js",
-  "React Native",
-  "Redux / Redux Toolkit",
-  "React Query",
-  "Node.js",
-  "Express.js",
-  "Tailwind CSS",
-  "Zod",
-  "Jest",
-  "GraphQL",
-  "WebSocket",
-  "OpenAI APIs",
-  "Stripe",
-  "MongoDB",
-  "PostgreSQL",
-  "Firebase",
-  "Expo",
-  "CI/CD",
+const stack = [
+  {
+    name: "Frontend",
+    items: ["TypeScript", "React", "Next.js", "React Native", "TanStack Query", "Redux Toolkit", "Tailwind CSS"],
+  },
+  {
+    name: "Backend",
+    items: ["Node.js", "Express", "MongoDB", "PostgreSQL", "Redis + BullMQ", "REST + OpenAPI", "Zod", "JWT auth"],
+  },
+  {
+    name: "Delivery",
+    items: ["Docker", "GitHub Actions", "Vitest / Jest", "Vercel", "Sentry", "Stripe", "OpenAI APIs"],
+  },
 ];
 
 export default function About() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(() => {
-    // Heading line
-    gsap.from(".about-heading", {
-      opacity: 0,
-      x: -20,
-      duration: 0.6,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".about-heading",
-        start: "top 88%",
-        once: true,
-      },
-    });
-
-    // Text paragraphs stagger
-    gsap.from(".about-text", {
-      opacity: 0,
-      y: 20,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".about-text",
-        start: "top 88%",
-        once: true,
-      },
-    });
-
-    // Skill badges stagger
-    gsap.from(".about-skill", {
-      opacity: 0,
-      y: 10,
-      duration: 0.4,
-      stagger: 0.04,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".about-skill",
-        start: "top 90%",
-        once: true,
-      },
-    });
-
-    // Profile image
-    gsap.from(".about-image", {
-      opacity: 0,
-      x: 30,
-      duration: 0.7,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".about-image",
-        start: "top 88%",
-        once: true,
-      },
-    });
-  }, { scope: sectionRef });
+  const ref = useRef<HTMLElement>(null);
+  useGSAP(() => void surfaceIn(".about-in"), { scope: ref });
 
   return (
-    <section ref={sectionRef} id="about" className="py-24 max-w-4xl mx-auto">
-      {/* Section heading */}
-      <div className="about-heading flex items-center gap-4 mb-12">
-        <h2 className="font-(family-name:--font-sf-mono) text-lightest-slate text-2xl md:text-3xl font-semibold whitespace-nowrap">
-          <span className="text-teal mr-2 text-xl">01.</span>
-          About Me
-        </h2>
-        <div className="h-px bg-lightest-navy flex-1" />
-      </div>
+    <section ref={ref} id="about" data-zone="Sunlight" className="mx-auto max-w-5xl scroll-mt-24 py-28 md:py-36">
+      <div className="grid items-start gap-12 md:grid-cols-[1fr_17rem] md:gap-16">
+        <div>
+          <h2 className="about-in font-display text-4xl font-semibold tracking-[-0.03em] text-foam md:text-5xl">
+            From the interface down to the database.
+          </h2>
 
-      <div className="grid md:grid-cols-[3fr_2fr] gap-12 items-start">
-        {/* Text */}
-        <div className="space-y-4 text-slate text-lg leading-relaxed">
-          <p className="about-text">
-            I&apos;m a Software Engineer based in Rajshahi, Bangladesh with 5+
-            years of experience building production-grade web applications. I
-            hold a{" "}
-            <span className="text-lightest-slate">
-              Top Rated badge on Upwork
-            </span>{" "}
-            from 4 years of freelance delivery.
-          </p>
-          <p className="about-text">
-            My focus is on{" "}
-            <span className="text-lightest-slate">
-              large-scale frontend architecture
-            </span>
-            , migrations, and scalable UI development across B2B SaaS,
-            healthtech, and AI-powered platforms. I enjoy turning complex
-            problems into elegant, performant interfaces.
-          </p>
-          <p className="about-text">
-            I&apos;ve shipped complex features across the stack — from auth
-            systems and payment integrations to real-time workflows and AI
-            tooling — with a strong emphasis on{" "}
-            <span className="text-lightest-slate">
-              performance, scalability, and clean state management
-            </span>
-            .
-          </p>
-          <p className="about-text">
-            Here are some technologies I&apos;ve been working with recently:
-          </p>
-
-          <ul className="grid grid-cols-2 gap-2 mt-4">
-            {skills.map((skill) => (
-              <li
-                key={skill}
-                className="about-skill font-mono text-sm text-slate flex items-center gap-2 before:content-['▹'] before:text-teal before:text-xs"
-              >
-                {skill}
-              </li>
-            ))}
-          </ul>
+          <div className="about-in mt-8 max-w-[62ch] space-y-5 text-lg leading-relaxed text-tide">
+            <p>
+              I&apos;m a software engineer in Rajshahi, Bangladesh, with more than five years
+              of production work and a <span className="text-foam">Top Rated badge on Upwork</span> from
+              four years of freelance delivery.
+            </p>
+            <p>
+              I started deep in the frontend: large React and TypeScript codebases, migrations,
+              B2B SaaS and AI platforms. I still lead frontend work at Airwork AI.
+            </p>
+            <p>
+              Today I build the <span className="text-foam">whole stack</span>. My latest project,
+              Project Camp, has an Express and MongoDB API with per-device sessions, a Redis email
+              queue, 199 tests and Docker CI, and its own Next.js client typed from the API&apos;s
+              OpenAPI contract.
+            </p>
+          </div>
         </div>
 
-        {/* Profile image */}
-        <div className="about-image relative group mx-auto w-64 md:w-full max-w-[280px]">
-          <div className="relative z-10 rounded overflow-hidden transition-all duration-300">
+        <figure className="about-in relative mx-auto w-56 md:mt-3 md:w-full">
+          <div className="glass overflow-hidden !rounded-[1.5rem] p-2">
             <Image
               src="/images/rafi_portfolio.jpg"
-              alt="Abdullah Al Mohaymen Rafi"
-              width={280}
-              height={280}
-              className="w-full h-auto object-cover"
+              alt="Portrait of Abdullah Al Mohaymen Rafi"
+              width={320}
+              height={320}
+              className="h-auto w-full rounded-[1.1rem] object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-teal/20 group-hover:bg-transparent transition-all duration-300" />
           </div>
-          {/* Decorative border */}
-          <div className="absolute top-3 left-3 w-full h-full border-2 border-teal rounded z-0 group-hover:top-4 group-hover:left-4 transition-all duration-300" />
-        </div>
+        </figure>
+      </div>
+
+      <div className="about-in mt-16 grid gap-4 md:grid-cols-3">
+        {stack.map((group) => (
+          <div key={group.name} className="glass p-6">
+            <h3 className="font-display text-base font-semibold tracking-[-0.01em] text-foam">{group.name}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full bg-foam/[0.07] px-3 py-1 text-sm text-tide ring-1 ring-inset ring-foam/10"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

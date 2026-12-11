@@ -1,15 +1,15 @@
-import Header from '@/components/layout/header';
-import Footer from '@/components/layout/footer';
-import LeftSidebar from '@/components/layout/left-sidebar';
-import RightSidebar from '@/components/layout/right-sidebar';
+import Header from "@/components/layout/header";
+import Footer from "@/components/layout/footer";
+import OceanBackground from "@/components/ocean/ocean-background";
+import DepthGauge from "@/components/ocean/depth-gauge";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="relative isolate flex min-h-screen flex-col">
+      <OceanBackground />
+      <DepthGauge />
       <Header />
-      <LeftSidebar />
-      <RightSidebar />
-      <main className="flex-1 px-6 md:px-12 lg:px-24 xl:px-36">{children}</main>
+      <main className="flex-1 px-5 sm:px-8 lg:px-12">{children}</main>
       <Footer />
     </div>
   );

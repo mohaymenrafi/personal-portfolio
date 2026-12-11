@@ -12,6 +12,14 @@ const geist = Geist({
   display: "swap",
 });
 
+const sora = localFont({
+  src: [
+    { path: "../public/fonts/Sora/sora-latin.woff2", weight: "100 800", style: "normal" },
+  ],
+  variable: "--font-sora",
+  display: "swap",
+});
+
 const sfMono = localFont({
   src: [
     { path: "../public/fonts/SFMono/SFMono-Regular.woff2", weight: "400", style: "normal" },
@@ -27,17 +35,17 @@ const sfMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mhabdullah.vercel.app"),
   title: {
-    default: "Abdullah Al Mohaymen Rafi — Frontend Engineer",
+    default: "Abdullah Al Mohaymen Rafi — Full-Stack Engineer",
     template: "%s — Rafi",
   },
   description:
-    "Lead Frontend Engineer specializing in large-scale React & TypeScript applications, B2B SaaS, and AI-powered platforms.",
-  keywords: ["Frontend Engineer", "React", "Next.js", "TypeScript", "Bangladesh"],
+    "Full-Stack Engineer with 5+ years in production: React and Next.js frontends, Node.js APIs, queues, Docker and CI. Top Rated on Upwork.",
+  keywords: ["Full-Stack Engineer", "React", "Next.js", "Node.js", "TypeScript", "MongoDB", "Bangladesh"],
   authors: [{ name: "Abdullah Al Mohaymen Rafi" }],
   openGraph: {
-    title: "Abdullah Al Mohaymen Rafi — Frontend Engineer",
+    title: "Abdullah Al Mohaymen Rafi — Full-Stack Engineer",
     description:
-      "Lead Frontend Engineer specializing in large-scale React & TypeScript applications, B2B SaaS, and AI-powered platforms.",
+      "Full-Stack Engineer with 5+ years in production: React and Next.js frontends, Node.js APIs, queues, Docker and CI. Top Rated on Upwork.",
     url: "https://mhabdullah.vercel.app",
     siteName: "Abdullah Al Mohaymen Rafi",
     type: "website",
@@ -45,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdullah Al Mohaymen Rafi — Frontend Engineer",
+    title: "Abdullah Al Mohaymen Rafi — Full-Stack Engineer",
     description:
-      "Lead Frontend Engineer specializing in large-scale React & TypeScript applications, B2B SaaS, and AI-powered platforms.",
+      "Full-Stack Engineer with 5+ years in production: React and Next.js frontends, Node.js APIs, queues, Docker and CI. Top Rated on Upwork.",
     creator: "@mohaymenrafi",
   },
 };
@@ -58,10 +66,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geist.variable} ${sfMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`dark ${geist.variable} ${sora.variable} ${sfMono.variable}`}>
       <body
         className="font-sans antialiased min-h-screen"
-        style={{ fontFamily: "var(--font-geist), system-ui, sans-serif" }}
       >
         <ThemeProvider>
           <TooltipProvider>

@@ -45,10 +45,10 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
 
   return (
-    <article className="py-24 max-w-3xl mx-auto">
+    <article className="mx-auto max-w-3xl pb-24 pt-32">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1 font-mono text-sm text-muted-foreground hover:text-primary transition-colors mb-10"
+        className="mb-10 inline-flex items-center gap-1 text-sm text-tide transition-colors hover:text-foam"
       >
         ← Back to blog
       </Link>

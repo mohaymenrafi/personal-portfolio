@@ -3,15 +3,11 @@
 import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import { surfaceIn } from "@/components/ocean/reveal";
+import { EMAIL, RESUME_URL } from "@/lib/site";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import emailjs from "@emailjs/browser";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -38,20 +34,7 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const sectionRef = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
-    gsap.from(".contact-content", {
-      opacity: 0,
-      y: 24,
-      duration: 0.7,
-      stagger: 0.1,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".contact-content",
-        start: "top 88%",
-        once: true,
-      },
-    });
-  }, { scope: sectionRef });
+  useGSAP(() => void surfaceIn(".contact-content"), { scope: sectionRef });
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -81,130 +64,134 @@ export default function Contact() {
     }
   }
 
+  const field =
+    "h-12 rounded-xl border-0 bg-foam/[0.06] px-4 text-base text-foam ring-1 ring-inset ring-foam/15 placeholder:text-drift/80 transition-shadow focus-visible:ring-2 focus-visible:ring-biolume focus-visible:border-0";
+  const label = "text-sm font-medium text-tide";
+
   return (
-    <section ref={sectionRef} id="contact" className="py-24 max-w-2xl mx-auto text-center">
-      {/* Section heading */}
-      <p className="contact-content font-mono text-xs text-teal mb-3 tracking-wide">
-        04. What&apos;s Next?
-      </p>
-      <h2 className="contact-content text-4xl md:text-5xl font-semibold text-lightest-slate mb-6">
-        Get In Touch
-      </h2>
-      <p className="contact-content text-slate text-lg leading-relaxed mb-12">
-        I&apos;m currently open to new opportunities. Whether you have a question, a project in mind, or just
-        want to say hi — my inbox is always open.
-      </p>
-
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="contact-content space-y-5 text-left">
-          <div className="grid md:grid-cols-2 gap-5">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-mono text-xs text-slate">
-                    Name
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Your name"
-                      {...field}
-                      className="bg-transparent border-lightest-navy text-lightest-slate placeholder:text-slate/50 focus:border-teal focus-visible:ring-0"
-                    />
-                  </FormControl>
-                  <FormMessage className="text-xs" />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-mono text-xs text-slate">
-                    Email
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="your@email.com"
-                      type="email"
-                      {...field}
-                      className="bg-transparent border-lightest-navy text-lightest-slate placeholder:text-slate/50 focus:border-teal focus-visible:ring-0"
-                    />
-                  </FormControl>
-                  <FormMessage className="text-xs" />
-                </FormItem>
-              )}
-            />
-          </div>
-
-          <FormField
-            control={form.control}
-            name="subject"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="font-mono text-xs text-slate">
-                  Subject
-                </FormLabel>
-                <FormControl>
-                  <Input
-                    placeholder="What's this about?"
-                    {...field}
-                    className="bg-transparent border-lightest-navy text-lightest-slate placeholder:text-slate/50 focus:border-teal focus-visible:ring-0"
-                  />
-                </FormControl>
-                <FormMessage className="text-xs" />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="message"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="font-mono text-xs text-slate">
-                  Message
-                </FormLabel>
-                <FormControl>
-                  <Textarea
-                    placeholder="Your message..."
-                    rows={6}
-                    {...field}
-                    className="bg-transparent border-lightest-navy text-lightest-slate placeholder:text-slate/50 focus:border-teal focus-visible:ring-0 resize-none"
-                  />
-                </FormControl>
-                <FormMessage className="text-xs" />
-              </FormItem>
-            )}
-          />
-
-          <div className="flex flex-col items-center gap-4 pt-2">
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "font-mono text-sm border-teal text-teal bg-transparent hover:bg-teal/10 px-10 py-6 disabled:opacity-50"
-              )}
+    <section
+      ref={sectionRef}
+      id="contact"
+      data-zone="Abyss"
+      className="mx-auto max-w-5xl scroll-mt-24 py-28 md:py-40"
+    >
+      <div className="grid gap-12 md:grid-cols-[1fr_1.15fr] md:gap-16">
+        <div className="contact-content">
+          <h2 className="font-display text-4xl font-semibold tracking-[-0.03em] text-foam md:text-5xl [text-wrap:balance]">
+            Let&apos;s build something.
+          </h2>
+          <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-tide">
+            I&apos;m open to freelance projects and full-time roles. Tell me what you&apos;re
+            building and I&apos;ll get back to you.
+          </p>
+          <div className="mt-8 flex flex-col items-start gap-3">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="text-lg text-foam underline decoration-biolume/50 underline-offset-[0.25em] transition-colors hover:decoration-biolume"
             >
-              {status === "sending" ? "Sending..." : "Send Message"}
-            </button>
-
-            {status === "success" && (
-              <p className="font-mono text-xs text-teal">
-                Message sent! I&apos;ll get back to you soon.
-              </p>
-            )}
-            {status === "error" && (
-              <p className="font-mono text-xs text-red-400">
-                Something went wrong. Please try again or email me directly.
-              </p>
-            )}
+              {EMAIL}
+            </a>
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pill pill-glass mt-2"
+            >
+              Open my resume
+            </a>
           </div>
-        </form>
-      </Form>
+        </div>
+
+        <Form {...form}>
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            noValidate
+            className="contact-content glass space-y-5 p-6 md:p-8"
+          >
+            <div className="grid gap-5 sm:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field: f }) => (
+                  <FormItem>
+                    <FormLabel className={label}>Name</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Your name" autoComplete="name" {...f} className={field} />
+                    </FormControl>
+                    <FormMessage className="text-sm text-destructive" />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field: f }) => (
+                  <FormItem>
+                    <FormLabel className={label}>Email</FormLabel>
+                    <FormControl>
+                      <Input placeholder="you@company.com" type="email" autoComplete="email" {...f} className={field} />
+                    </FormControl>
+                    <FormMessage className="text-sm text-destructive" />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="subject"
+              render={({ field: f }) => (
+                <FormItem>
+                  <FormLabel className={label}>Subject</FormLabel>
+                  <FormControl>
+                    <Input placeholder="What is it about?" {...f} className={field} />
+                  </FormControl>
+                  <FormMessage className="text-sm text-destructive" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="message"
+              render={({ field: f }) => (
+                <FormItem>
+                  <FormLabel className={label}>Message</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="A few lines about the project, the timeline and your stack."
+                      rows={6}
+                      {...f}
+                      className={`${field} h-auto min-h-36 resize-none py-3`}
+                    />
+                  </FormControl>
+                  <FormMessage className="text-sm text-destructive" />
+                </FormItem>
+              )}
+            />
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="pill pill-primary disabled:cursor-wait disabled:opacity-60"
+              >
+                {status === "sending" ? "Sending…" : "Send message"}
+              </button>
+              <p role="status" aria-live="polite" className="text-sm">
+                {status === "success" && (
+                  <span className="text-biolume">Message sent. I&apos;ll get back to you soon.</span>
+                )}
+                {status === "error" && (
+                  <span className="text-destructive">
+                    The message did not send. Try again, or email me directly.
+                  </span>
+                )}
+              </p>
+            </div>
+          </form>
+        </Form>
+      </div>
     </section>
   );
 }

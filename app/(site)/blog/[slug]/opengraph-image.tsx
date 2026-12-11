@@ -29,7 +29,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
     (
       <div
         style={{
-          background: '#0a192f',
+          background: 'linear-gradient(180deg, #0f6a82 0%, #0a2230 55%, #03101a 100%)',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -38,14 +38,14 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
           padding: '80px',
         }}
       >
-        <div style={{ color: '#64ffda', fontSize: 20, fontFamily: 'monospace' }}>
+        <div style={{ color: '#7ef0e8', fontSize: 20, fontFamily: 'monospace' }}>
           mhabdullah.vercel.app/blog
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div
             style={{
-              color: '#ccd6f6',
+              color: '#eef9fb',
               fontSize: title.length > 50 ? 48 : 60,
               fontWeight: 700,
               lineHeight: 1.15,
@@ -54,13 +54,13 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
             {title}
           </div>
           {excerpt && (
-            <div style={{ color: '#8892b0', fontSize: 24, lineHeight: 1.5 }}>
+            <div style={{ color: '#c3dde3', fontSize: 24, lineHeight: 1.5 }}>
               {excerpt.length > 120 ? excerpt.slice(0, 120) + '…' : excerpt}
             </div>
           )}
         </div>
 
-        <div style={{ color: '#64ffda', fontSize: 18, fontFamily: 'monospace' }}>
+        <div style={{ color: '#7ef0e8', fontSize: 18, fontFamily: 'monospace' }}>
           Abdullah Al Mohaymen Rafi
         </div>
       </div>
