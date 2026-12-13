@@ -1,65 +1,58 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import PostCard from './post-card';
 import Pagination from './pagination';
 import type { PaginatedPosts } from '@/lib/types';
-
-const RETRY_INTERVAL = 5000;
-const MAX_RETRIES = 12;
 
 interface Props {
   page: number;
   search?: string;
 }
 
-export default function PostsList({ page, search }: Props) {
-  const [data, setData] = useState<PaginatedPosts | null>(null);
-  const [state, setState] = useState<'loading' | 'waking' | 'ready' | 'failed'>('loading');
-  const [retries, setRetries] = useState(0);
+// Each result remembers which query it belongs to, so a new page or search
+// shows "loading" until its own response arrives.
+type Result =
+  | { query: string; status: 'failed' }
+  | { query: string; status: 'ready'; data: PaginatedPosts };
 
-  const fetchPosts = useCallback(async () => {
-    const params = new URLSearchParams({ page: String(page), limit: '6' });
-    if (search) params.set('search', search);
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/posts?${params}`,
-      { cache: 'no-store' },
-    );
-    if (!res.ok) throw new Error('failed');
-    return res.json() as Promise<PaginatedPosts>;
-  }, [page, search]);
+export default function PostsList({ page, search }: Props) {
+  const params = new URLSearchParams({ page: String(page), limit: '6' });
+  if (search) params.set('search', search);
+  const query = params.toString();
+
+  const [result, setResult] = useState<Result | null>(null);
 
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    let attempt = 0;
+    const controller = new AbortController();
 
-    async function run() {
-      try {
-        const result = await fetchPosts();
-        setData(result);
-        setState('ready');
-      } catch {
-        attempt++;
-        if (attempt === 1) setState('waking');
-        if (attempt >= MAX_RETRIES) { setState('failed'); return; }
-        setRetries(attempt);
-        timer = setTimeout(run, RETRY_INTERVAL);
-      }
-    }
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/posts?${query}`, {
+      cache: 'no-store',
+      signal: controller.signal,
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<PaginatedPosts>;
+      })
+      .then((data) => setResult({ query, status: 'ready', data }))
+      .catch(() => {
+        if (!controller.signal.aborted) setResult({ query, status: 'failed' });
+      });
 
-    run();
-    return () => clearTimeout(timer);
-  }, [fetchPosts]);
+    return () => controller.abort();
+  }, [query]);
 
-  if (state === 'failed') {
+  const state = result?.query === query ? result : { status: 'loading' as const };
+
+  if (state.status === 'failed') {
     return (
-      <div className="flex flex-col items-center justify-center py-32 gap-3 text-center">
-        <p className="text-muted-foreground">Server is unavailable. Please try again later.</p>
-      </div>
+      <p className="text-muted-foreground text-center py-32">
+        Couldn&apos;t load posts. Please try again later.
+      </p>
     );
   }
 
-  if (state !== 'ready' || !data) {
+  if (state.status === 'loading') {
     return (
       <div className="flex flex-col items-center justify-center py-32 gap-4 text-center">
         <div className="flex gap-1.5">
@@ -71,17 +64,12 @@ export default function PostsList({ page, search }: Props) {
             />
           ))}
         </div>
-        <p className="text-sm text-muted-foreground font-mono">
-          {state === 'loading' ? 'Loading posts…' : 'Server is waking up, please wait…'}
-        </p>
-        {retries > 0 && (
-          <p className="text-xs text-muted-foreground">Retrying… ({retries}/{MAX_RETRIES})</p>
-        )}
+        <p className="text-sm text-muted-foreground font-mono">Loading posts…</p>
       </div>
     );
   }
 
-  const { data: posts, totalPages } = data;
+  const { data: posts, totalPages } = state.data;
 
   if (posts.length === 0) {
     return (

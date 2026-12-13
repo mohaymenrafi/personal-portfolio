@@ -1,13 +1,10 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import TagBadge from './tag-badge';
 import type { Post } from '@/lib/types';
-
-const RETRY_INTERVAL = 5000;
-const MAX_RETRIES = 12;
 
 interface Adjacent {
   prev: { title: string; slug: string } | null;
@@ -20,55 +17,51 @@ function formatDate(iso: string) {
   });
 }
 
-export default function PostContent({ slug }: { slug: string }) {
-  const [post, setPost] = useState<Post | null>(null);
-  const [adjacent, setAdjacent] = useState<Adjacent>({ prev: null, next: null });
-  const [state, setState] = useState<'loading' | 'waking' | 'ready' | 'failed'>('loading');
-  const [retries, setRetries] = useState(0);
+// Each result remembers which slug it belongs to, so moving to another post
+// shows "loading" until that post's response arrives.
+type Result =
+  | { slug: string; status: 'failed' }
+  | { slug: string; status: 'ready'; post: Post; adjacent: Adjacent };
 
-  const fetchData = useCallback(async () => {
-    const base = process.env.NEXT_PUBLIC_API_URL;
-    const [postRes, adjRes] = await Promise.all([
-      fetch(`${base}/api/posts/${slug}`, { cache: 'no-store' }),
-      fetch(`${base}/api/posts/${slug}/adjacent`, { cache: 'no-store' }),
-    ]);
-    if (!postRes.ok) throw new Error('failed');
-    const [postData, adjData] = await Promise.all([postRes.json(), adjRes.json()]);
-    return { post: postData as Post, adjacent: adjData as Adjacent };
-  }, [slug]);
+const NO_ADJACENT: Adjacent = { prev: null, next: null };
+
+export default function PostContent({ slug }: { slug: string }) {
+  const [result, setResult] = useState<Result | null>(null);
 
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    let attempt = 0;
+    const controller = new AbortController();
+    const base = process.env.NEXT_PUBLIC_API_URL;
+    const opts = { cache: 'no-store', signal: controller.signal } as const;
 
-    async function run() {
-      try {
-        const result = await fetchData();
-        setPost(result.post);
-        setAdjacent(result.adjacent);
-        setState('ready');
-      } catch {
-        attempt++;
-        if (attempt === 1) setState('waking');
-        if (attempt >= MAX_RETRIES) { setState('failed'); return; }
-        setRetries(attempt);
-        timer = setTimeout(run, RETRY_INTERVAL);
-      }
-    }
+    Promise.all([
+      fetch(`${base}/api/posts/${slug}`, opts).then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<Post>;
+      }),
+      // Prev/next links are optional: a failure here should not hide the post.
+      fetch(`${base}/api/posts/${slug}/adjacent`, opts)
+        .then((res) => (res.ok ? (res.json() as Promise<Adjacent>) : NO_ADJACENT))
+        .catch(() => NO_ADJACENT),
+    ])
+      .then(([post, adjacent]) => setResult({ slug, status: 'ready', post, adjacent }))
+      .catch(() => {
+        if (!controller.signal.aborted) setResult({ slug, status: 'failed' });
+      });
 
-    run();
-    return () => clearTimeout(timer);
-  }, [fetchData]);
+    return () => controller.abort();
+  }, [slug]);
 
-  if (state === 'failed') {
+  const state = result?.slug === slug ? result : { status: 'loading' as const };
+
+  if (state.status === 'failed') {
     return (
-      <div className="flex flex-col items-center justify-center py-32 gap-3 text-center">
-        <p className="text-muted-foreground">Server is unavailable. Please try again later.</p>
-      </div>
+      <p className="text-muted-foreground text-center py-32">
+        Couldn&apos;t load this post. Please try again later.
+      </p>
     );
   }
 
-  if (state !== 'ready' || !post) {
+  if (state.status === 'loading') {
     return (
       <div className="flex flex-col items-center justify-center py-32 gap-4 text-center">
         <div className="flex gap-1.5">
@@ -80,15 +73,12 @@ export default function PostContent({ slug }: { slug: string }) {
             />
           ))}
         </div>
-        <p className="text-sm text-muted-foreground font-mono">
-          {state === 'loading' ? 'Loading post…' : 'Server is waking up, please wait…'}
-        </p>
-        {retries > 0 && (
-          <p className="text-xs text-muted-foreground">Retrying… ({retries}/{MAX_RETRIES})</p>
-        )}
+        <p className="text-sm text-muted-foreground font-mono">Loading post…</p>
       </div>
     );
   }
+
+  const { post, adjacent } = state;
 
   return (
     <>
