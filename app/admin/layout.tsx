@@ -1,7 +1,13 @@
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import LogoutButton from '@/components/auth/logout-button';
+
+// Admin pages (posts, journal) must never show up in search results.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 async function getSession() {
   const cookieStore = await cookies();
@@ -34,6 +40,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               Posts
+            </Link>
+            <Link
+              href="/admin/journal"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Journal
             </Link>
           </nav>
         </div>

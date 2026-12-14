@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -27,8 +27,15 @@ type FormValues = z.infer<typeof schema>;
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get('callbackUrl') ?? '/admin/posts';
+  const requested = searchParams.get('callbackUrl');
+  // Only allow same-site paths, so the login page can't be used to bounce
+  // someone to another domain (e.g. ?callbackUrl=//evil.com).
+  const callbackUrl =
+    requested && requested.startsWith('/') && !requested.startsWith('//')
+      ? requested
+      : '/admin/posts';
   const [error, setError] = useState<string | null>(null);
+  const [isRedirecting, startRedirect] = useTransition();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -47,9 +54,13 @@ function LoginForm() {
       return;
     }
 
-    router.push(callbackUrl);
-    router.refresh();
+    // replace (not push + refresh): one navigation, no extra re-render, and
+    // the transition keeps the button in its pending state until the admin
+    // page has actually rendered.
+    startRedirect(() => router.replace(callbackUrl));
   }
+
+  const busy = form.formState.isSubmitting || isRedirecting;
 
   return (
     <div className="w-full max-w-sm space-y-6 p-8 border border-border rounded-lg bg-card">
@@ -95,9 +106,9 @@ function LoginForm() {
           <Button
             type="submit"
             className="w-full"
-            disabled={form.formState.isSubmitting}
+            disabled={busy}
           >
-            {form.formState.isSubmitting ? 'Signing in…' : 'Sign in'}
+            {isRedirecting ? 'Opening admin…' : busy ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>
       </Form>
